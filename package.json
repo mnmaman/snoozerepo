@@ -1,0 +1,22 @@
+{
+  "name": "snoozerepo-26",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SnoozeRepo '26 — the 2026 Hall of Snoozed Side Projects",
+  "scripts": {
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@netlify/database": "^2.0.4",
+    "@netlify/functions": "^6.2.0",
+    "drizzle-orm": "^1.0.0-beta.22",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^1.0.0-beta.22",
+    "typescript": "^7.0.2"
+  }
+}
