@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnoozeRepo '26 · The 2026 Hall of Snoozed Side Projects</title>
+  <meta name="description" content="Log the side project you paused in 2026. Get an AI-curated tribute and a 2027 Revival Blueprint, then vote on which projects deserve to wake up next year." />
+  <meta property="og:title" content="SnoozeRepo '26 · The Hall of Snoozed Side Projects" />
+  <meta property="og:description" content="Every 2 AM prototype deserves a plaque. Archive yours, get a weekend revival plan, and vote for what wakes up in 2027." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#15120e" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,100;1,9..144,300..700,100&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"><div class="moon"></div></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SnoozeRepo '26 home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M20.5 4.5a12 12 0 1 0 7 19.8A10 10 0 0 1 20.5 4.5Z" fill="currentColor"/><path d="M22 9h5l-5 5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SnoozeRepo<em>'26</em></span>
+    </a>
+    <p class="topbar-note mono">Netlify Unwrapped · Year in Review · for the 25M builders</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow mono"><span class="dot"></span> Night shift open · no login required</p>
+        <h1 id="hero-title">The 2026 Hall of <span class="soft">Snoozed</span> Side&nbsp;Projects</h1>
+        <p class="lede">That repo you started at 2 AM in March isn't dead. It's napping. Log it here, and the night-shift curator gives it a proper plaque, an honest Revival Score, and a weekend plan to wake it up in 2027.</p>
+        <dl class="ledger" aria-live="polite">
+          <div><dt class="mono">Projects resting</dt><dd id="stat-projects">—</dd></div>
+          <div><dt class="mono">Wake-up calls</dt><dd id="stat-votes">—</dd></div>
+          <div><dt class="mono">Most common cause</dt><dd id="stat-badge" class="small">—</dd></div>
+        </dl>
+      </div>
+
+      <form id="checkin" class="checkin" novalidate aria-labelledby="checkin-title">
+        <div class="checkin-head">
+          <h2 id="checkin-title">Check a project in</h2>
+          <span class="mono ticket">Ticket <b id="ticket-no">No. ——</b></span>
+        </div>
+
+        <label class="field">
+          <span class="label">Project name</span>
+          <input name="title" maxlength="80" required autocomplete="off" placeholder="e.g. Plantsplain, a houseplant that texts you" />
+          <span class="err" data-for="title"></span>
+        </label>
+
+        <label class="field">
+          <span class="label">What it does <span class="count mono" data-count="description">0/600</span></span>
+          <textarea name="description" rows="3" maxlength="600" required placeholder="A soil sensor + SMS bot that guilt-trips you in your grandmother's voice when the fern is thirsty."></textarea>
+          <span class="err" data-for="description"></span>
+        </label>
+
+        <label class="field">
+          <span class="label">Why it got snoozed <span class="count mono" data-count="snoozeReason">0/400</span></span>
+          <textarea name="snoozeReason" rows="2" maxlength="400" required placeholder="Spent three weekends picking a font for the dashboard. The fern did not survive."></textarea>
+          <span class="err" data-for="snoozeReason"></span>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span class="label">Stack <i>optional</i></span>
+            <input name="stack" maxlength="120" autocomplete="off" placeholder="Astro, ESP32, Twilio" />
+            <span class="err" data-for="stack"></span>
+          </label>
+          <label class="field">
+            <span class="label">Snoozed in <i>optional</i></span>
+            <select name="snoozedMonth">
+              <option value="">Sometime in 2026</option>
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="label">Builder name or handle <i>optional · shown publicly</i></span>
+          <input name="builderName" maxlength="40" autocomplete="nickname" placeholder="Leave blank to stay anonymous" />
+          <span class="err" data-for="builderName"></span>
+        </label>
+
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+
+        <p class="err form-err" data-for="form" role="alert"></p>
+
+        <button class="btn-primary" type="submit">
+          <span class="btn-label">Tuck it in &amp; get a blueprint</span>
+          <span class="btn-loading" aria-hidden="true"><span class="zzz"><i>z</i><i>z</i><i>z</i></span> <span id="loading-line">Reading the commit history…</span></span>
+        </button>
+        <p class="fineprint mono">Curated by Claude via Netlify AI Gateway · stored in Netlify Database · public on submit</p>
+      </form>
+    </section>
+
+    <section class="hall" aria-labelledby="hall-title">
+      <div class="hall-head">
+        <div>
+          <p class="eyebrow mono">Sorted by wake-up calls, then newest</p>
+          <h2 id="hall-title">The Wake-Up List</h2>
+        </div>
+        <p class="hall-note">Vote for the projects you most want to see back in 2027. One vote per project per visitor, and you can take it back.</p>
+      </div>
+
+      <nav class="filters" aria-label="Filter by Snooze Badge">
+        <div class="chips" id="chips" role="list"></div>
+      </nav>
+
+      <div id="grid" class="grid" aria-live="polite" aria-busy="true"></div>
+      <div class="more-wrap"><button id="more" class="btn-ghost" hidden>Wake more from the archive</button></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made for Netlify Unwrapped 2026. Every idea here was good enough to start. That counts.</p>
+    <p class="mono">No accounts. No cookies. IPs are hashed and only used to rate-limit and de-dupe votes.</p>
+  </footer>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <div class="detail-inner" id="detail-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="tpl-skeleton">
+    <article class="card skeleton" aria-hidden="true">
+      <div class="sk sk-stamp"></div><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-foot"></div>
+    </article>
+  </template>
+</body>
+</html>
